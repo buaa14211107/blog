@@ -283,7 +283,7 @@ Hostbound 问题是指在大模型推理场景中，由于 CPU 侧处理能力�
 | 03 Scheduler（调度决策） | 根据 Token 级调度策略进行 Step 调度，生成本步执行的 SchedulerOutput，决定哪些请求进入 forward | Continuous Batching 组批；Chunked Prefill 长序列切分；KV/ Prefix Cache block 分配 |
 | 04 Prepare Inputs（数据准备） | 根据 SchedulerOutput 准备模型输入张量，为 NPU Forward 下发做准备 | 张量组装；block_table 构建与 KV 索引；投机解码验证数据准备 |
 
-> **T_s 常见瓶颈：**Tokenizer 一般是相对耗时最长的环节，可采用 FastTokens（Rust 实现的高效 Tokenizer）缩短 T_s。调度策略常用 DP 间负载均衡、Chunked Prefill、Prefix Cache、异步调度等优化。多模态输入预处理（图片/音频）也是常见耗时环节。
+> **T_s 常见瓶颈**：Tokenizer 一般是相对耗时最长的环节，可采用 FastTokens（Rust 实现的高效 Tokenizer）缩短 T_s。调度策略常用 DP 间负载均衡、Chunked Prefill、Prefix Cache、异步调度等优化。多模态输入预处理（图片/音频）也是常见耗时环节。
 
 ### 3.9 vLLM 推理主流模型 NPU 执行耗时 T_p 流程解析
 
