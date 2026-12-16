@@ -555,10 +555,10 @@ A5 950PR：`112GB × 0.9 = 100.8GB`，剩余 10%（11.2GB）用于固件/驱动�
 
 #### 优化措施预估收益（整体端到端提升约 36%）
 
-- FusedInferAttentionScore 使用 attention C8 量化：单算子性能预计提升 xx% +；
-- hcom\_reduceScatter\_AicpuKernel 耗时异常（由 FIA 耗时波动导致）：预计优化后性能提升 xxx%；
-- Attention 前 AG 低精：预计提升 xx%；
-- combine 阶段 RS 通信尝试使用 EP 负载均衡：预计提升 xx%。
+- FusedInferAttentionScore 使用 attention C8 量化：单算子性能预计提升 20%；
+- O矩阵之后的 hcom\_reduceScatter\_AicpuKernel 耗时异常（由 FIA 耗时波动导致）：预计优化后单算子性能提升 300%；
+- Attention 前 AG 低精：预计提升 20%；
+- combine 阶段 RS 通信尝试使用 EP 负载均衡：预计提升 5%。
 
 ### 5.5 Flashcomm & FIA & DCPP 优化特性实测收益
 
@@ -576,6 +576,8 @@ C8 FIA 算子耗时由 20014 → 15887：提速 26%
 实测 DCPP 性能收益：32K 场景 mean TTFT 收益 3%；64K 场景 mean TTFT 收益 8.4%。
 
 ![DCPP 实测性能收益（32K/64K 场景）](./images/a5-prefill-optimization/fig-19.jpg)
+
+O矩阵之后的ReduceScatter算子最终由5202微秒优化至1200微秒，提速333%。
 
 ## 总结
 
