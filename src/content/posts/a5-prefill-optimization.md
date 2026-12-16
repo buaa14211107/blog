@@ -94,7 +94,7 @@ LLM 部分业务应用基于 vLLM 推理引擎、PD 分离场景；P 节点使�
 
 ### 2.2 A5 PR 硬件拓扑
 
-PCIE 标卡机型，单卡算力 425T。每个 PCIe-SW 直连两张 ROCE 网卡（例如：CX7 200Gbps），整机内部 4 卡 FullMesh（4 卡间走 PCIe 5.0），多机之间通过 ROCE 交换机互联。
+PCIE 标卡机型，单卡算力 425T。每个 PCIe-SW 直连两张 ROCE 网卡（例如：CX7 200Gbps），整机内部每 4 卡构成 UB FullMesh，两组 4 卡之间走 PCIe 5.0，多机之间通过 ROCE 交换机互联。
 
 ![A5 PR 单机硬件拓扑：CPU→CX7 网卡→PCIe-SW→NPU 四层结构、4P FullMesh 卡间互联及 BF16/显存/通信规格表](./images/a5-prefill-optimization/fig-06.jpg)
 
