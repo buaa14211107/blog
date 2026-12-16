@@ -211,7 +211,7 @@ KVCache 的大小影响整体系统吞吐。项目中常见的权重优化主要
 
 整个请求流程严格分层：**API Server → AsyncLLMEngine（预处理，含 tokenization）→ EngineCore：Schedule（调度和组 batch 操作）→ EngineCore：Execute（输入数据准备、主模型 Forward、后处理和采样）**。
 
-TTFT"首字时延"由 **T_w（等待时间）+ T_s（调度执行耗时）+ T_p（NPU 执行耗时）** 三段共同决定，受请求到达速率、调度策略、Prefill 阶段计算效率与当前并发数综合影响。T_w 主要与 PRIORITY 策略下抢占有关；
+TTFT「首字时延」由 **T_w（等待时间）+ T_s（调度执行耗时）+ T_p（NPU 执行耗时）** 三段共同决定，受请求到达速率、调度策略、Prefill 阶段计算效率与当前并发数综合影响。T_w 主要与 PRIORITY 策略下抢占有关。
 
 - **T_s**：请求被调度进入 Prefill Model Forward 阶段的调度耗时，含 Processor → Tokenizer → Scheduler → Prepare Inputs；
 - **T_p**：Prefill 阶段（前向 + KV 写入 + 采样首 token）的执行耗时，反映模型 forward 在 NPU 上的执行速度。
