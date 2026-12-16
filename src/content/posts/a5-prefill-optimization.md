@@ -106,7 +106,7 @@ PCIE 标卡机型，单卡算力 425T。每个 PCIe-SW 直连两张 ROCE 网卡�
 
 ### 2.3 950PR 标卡硬件介绍：Atlas 350 标卡
 
-![Atlas 350 标卡外观：正面、斜侧视角（被动散热）与顶面（红色拉手）](./images/a5-prefill-optimization/fig-09.jpg)
+![Atlas 350 标卡硬件形态：四卡 UB 互联、双卡 UB 互联与单卡外观](./images/a5-prefill-optimization/fig-09.jpg)
 
 | 规格 | Atlas 350 参数 |
 | --- | --- |
