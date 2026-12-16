@@ -43,7 +43,7 @@ Agent 与单轮对话的本质差异在于上下文累积——每次工具调�
 
 ### 1.3 Prefill-Heavy 场景下的技术挑战
 
-代码补全、Codebase 搜索、Craft Agent 等是典型的 Prefill-Heavy 场景，典型用例场景 45~60K，I:O 比高可达 10:1~50:1 以上。为缓解显存容量瓶颈，业界通过集群内存资源共享等池化方案，增大 Cache 容量和推理 Batch Size 提升吞吐。PD 分离已成趋势，Prefill/Decode 计算特征不同，集群化分离部署可充分利用资源。
+代码补全、Codebase 搜索、Craft Agent 等是典型的 Prefill-Heavy 场景，典型用例场景 45–60K，I:O 比高可达 10:1–50:1 以上。为缓解显存容量瓶颈，业界通过集群内存资源共享等池化方案，增大 Cache 容量和推理 Batch Size 提升吞吐。PD 分离已成趋势，Prefill/Decode 计算特征不同，集群化分离部署可充分利用资源。
 
 | 业务场景 | 典型输入 | 典型输出 | I:O 比 |
 | --- | --- | --- | --- |
